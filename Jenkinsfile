@@ -7,10 +7,18 @@ pipeline{
                 sh 'git clone https://github.com/nallanaabhi/demo_webapp.git'
             }
         }
+
+        stage("Login to Docker"){
+            steps{
+                echo "Version of Docker"
+                sh 'docker --version'
+                echo "Logging into Docker Hub"
+                withCredentials([usernamePassword(credentialsId: 'docker-creds', passwordVariable: 'passwd', usernameVariable: 'uname')]) {
+                echo "docker login success"
+            }
+        }
         stage("Dockerize the webapp"){
             steps{
-                sh 'docker --version'
-                sh 'usermod -aG docker $USER'
                 sh 'docker build -t abhinallana/webapp:v1 .'
             }
         }
