@@ -22,7 +22,7 @@ pipeline{
         stage("Dockerize the webapp"){
             steps{
                 echo "Building Docker Image"
-                sh 'docker build -t abhinallana/webapp:v0 .'
+                sh 'sudo docker build -t abhinallana/webapp:v0 .'
             }
         }
     }
