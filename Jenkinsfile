@@ -2,11 +2,11 @@ pipeline{
     agent any
     
     stages{
-        stage("Git Initialisation"){
-            steps{
-                sh 'git clone https://github.com/nallanaabhi/demo_webapp.git'
-            }
-        }
+        // stage("Git Initialisation"){
+        //     steps{
+        //         sh 'git clone https://github.com/nallanaabhi/demo_webapp.git'
+        //     }
+        // }
 
         stage("Login to Docker"){
             steps{
@@ -17,6 +17,7 @@ pipeline{
                 echo "docker login success"
             }
             }
+
         }
         stage("Dockerize the webapp"){
             steps{
