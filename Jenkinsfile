@@ -16,6 +16,7 @@ pipeline{
                 withCredentials([usernamePassword(credentialsId: 'docker-creds', passwordVariable: 'passwd', usernameVariable: 'uname')]) {
                 echo "docker login success"
             }
+            }
         }
         stage("Dockerize the webapp"){
             steps{
