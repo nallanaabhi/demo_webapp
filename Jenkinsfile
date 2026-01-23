@@ -8,20 +8,20 @@ pipeline{
         //     }
         // }
 
-        stage("Login to Docker"){
+        stage("Login to Docker CLI"){
             steps{
                 echo "Version of Docker"
                 sh 'docker --version'
                 echo "Logging into Docker Hub"
                 withCredentials([usernamePassword(credentialsId: 'docker-creds', passwordVariable: 'passwd', usernameVariable: 'uname')]) {
-                echo "docker login success"
+                echo "--------------------Docker login success------------------------------------"
             }
             }
 
         }
         stage("Dockerize the webapp"){
             steps{
-                sh 'docker build -t abhinallana/webapp:v1 .'
+                sh 'docker build -t abhinallana/webapp:v0 .'
             }
         }
     }
