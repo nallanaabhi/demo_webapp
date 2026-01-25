@@ -23,6 +23,8 @@ pipeline{
         stage("Push Docker image to ECR"){
             steps{
                 sh 'docker tag abhinallana/webapp:v0 982911664046.dkr.ecr.us-east-1.amazonaws.com/demoapps/webapp:v0'
+                echo "------------------------Configuring AWS CLI------------------------------"
+                sh 'aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 982911664046.dkr.ecr.us-east-1.amazonaws.com'
                 sh 'docker push 982911664046.dkr.ecr.us-east-1.amazonaws.com/demoapps/webapp:v0'
             }
         }
