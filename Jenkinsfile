@@ -7,7 +7,7 @@ pipeline{
                 echo "Version of Docker"
                 sh 'docker --version'
                 echo "Logging into Docker Hub"
-                withCredentials([usernamePassword(credentialsId: 'DockerCreds', passwordVariable: 'passwd', usernameVariable: 'uname')]) {
+                withCredentials([usernamePassword(credentialsId: 'Dockercreds', passwordVariable: 'passwd', usernameVariable: 'uname')]) {
                 }
             }
         }
