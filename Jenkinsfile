@@ -9,6 +9,7 @@ pipeline{
                 echo "Logging into Docker Hub"
                 withCredentials([usernamePassword(credentialsId: 'docker-creds', passwordVariable: 'passwd', usernameVariable: 'uname')]) {
                 echo "--------------------Docker login success------------------------------------"
+                sh 'usermod -aG docker jenkins'
                 
             }
             }
