@@ -24,7 +24,11 @@ pipeline{
             steps{
                 sh 'docker tag abhinallana/webapp:v0 982911664046.dkr.ecr.us-east-1.amazonaws.com/demoapps/webapp:v0'
                 echo "------------------------Configuring AWS CLI------------------------------"
-                sh 'aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 982911664046.dkr.ecr.us-east-1.amazonaws.com'
+
+                withCredentials([aws(accessKeyVariable: 'AWS_ACCESS_KEY_ID', credentialsId: 'AWS_Credentials', secretKeyVariable: 'AWS_SECRET_ACCESS_KEY')]) {
+                    sh 'aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 982911664046.dkr.ecr.us-east-1.amazonaws.com'
+                }
+                
                 sh 'docker push 982911664046.dkr.ecr.us-east-1.amazonaws.com/demoapps/webapp:v0'
             }
         }
