@@ -15,7 +15,9 @@ pipeline{
                 echo "Logging into Docker Hub"
                 withCredentials([usernamePassword(credentialsId: 'docker-creds', passwordVariable: 'passwd', usernameVariable: 'uname')]) {
                 echo "--------------------Docker login success------------------------------------"
-                # Adding user to docker group
+                
+                //"Adding user to docker group"
+                
                 sh 'usermod -aG docker $USER'
             }
             }
