@@ -17,8 +17,8 @@ pipeline{
                 echo "--------------------Docker login success------------------------------------"
                 
                 //"Adding user to docker group"
-                
-                sh 'usermod -aG docker $USER'
+
+                //sh 'usermod -aG docker $USER'
             }
             }
 
