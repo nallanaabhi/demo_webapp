@@ -19,5 +19,11 @@ pipeline{
                 sh 'docker run -d -p 8008:80 --name webapp_container abhinallana/webapp:v0'
             }
         }
+        stage("Push Docker image to ECR"){
+            steps{
+                sh 'docker tag abhinallana/webapp:v0 982911664046.dkr.ecr.us-east-1.amazonaws.com/demoapps/webapp:v0'
+                sh 'docker push 982911664046.dkr.ecr.us-east-1.amazonaws.com/demoapps/webapp:v0'
+            }
+        }
     }
 }
