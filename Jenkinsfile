@@ -16,6 +16,7 @@ pipeline{
                 echo "-------------------------Building Docker Image--------------------------------"
                 sh 'docker build -t abhinallana/webapp:v0 .'
                 echo "-------------------------Running Docker Container--------------------------------"
+                sh 'docker rm -f webapp_container' //removing the existing container if any
                 sh 'docker run -d -p 8008:80 --name webapp_container abhinallana/webapp:v0'
             }
         }
